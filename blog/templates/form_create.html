@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="{% static 'css/styles.css' %}" rel="stylesheet" />
+  <title>편지 적는 중</title>
+</head>
+
+<body>
+  <section class="py-5">
+    <div class="container px-5">
+      <!-- Contact form-->
+      <div class="bg-light rounded-4 py-5 px-4 px-md-5">
+        <div class="text-center mb-5">
+          <h1 class="fw-bolder">📝</h1>
+          <p class="lead fw-normal text-muted mb-0">애정을 담아 적어봅시다</p>
+        </div>
+        <div class="row gx-5 justify-content-center">
+          <div class="col-lg-8 col-xl-6">
+            <form action="" method="POST" enctype="multipart/form-data">
+              {% csrf_token %}
+              <!-- 제목 -->
+              <div class="form-control mb-3">
+                <label for="id_title" class="mb-1">제목</label>
+                {{ form.title }}
+              </div>
+
+              <!-- 카테고리 -->
+              <div class="form-control mb-3">
+                {{ form.category }}
+              </div>
+
+              <!-- 이미지 -->
+              <div class="form-control mb-3">
+                {{ form.photo }}
+              </div>
+
+              <!-- 내용 -->
+              <div class="form-control mb-3">
+                <label for="id_body" class="mb-1">내용</label>
+                {{ form.body }}
+              </div>
+
+              <div class="form-control mb-3">
+                <label for="id_body" class="my-1 mb-2">편지지 디자인 선택</label>
+                <div class="design-selector d-flex flex-wrap justify-content-between">
+                  {% for radio in form.design %}
+                  <div class="design-item m-1 mb-0 fs-6 text-center">
+                    {{ radio.tag }} <label for="{{ radio.id_for_label }}">
+                      {% with design_obj=radio.choice_label %}
+                      <p>{{ design_obj }}</p> {% endwith %}
+                    </label>
+                  </div>
+                  {% endfor %}
+                </div>
+              </div>
+
+              <!-- 제출 버튼 -->
+              <div class="d-grid">
+                <button type="submit" class="btn btn-primary btn-lg">보내기</button>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+</body>
+
+</html>

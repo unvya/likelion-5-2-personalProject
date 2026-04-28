@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="{% static 'css/styles.css' %}" rel="stylesheet" />
+  <title>회원가입</title>
+</head>
+
+<body>
+  <section class="py-5">
+    <div class="container px-5">
+
+      <div class="bg-light rounded-4 py-5 px-4 px-md-5">
+        <div class="text-center mb-5">
+          <h1 class="fw-bolder">📝</h1>
+          <p class="lead fw-normal text-muted mb-0">회원가입</p>
+        </div>
+
+        <div class="row gx-5 justify-content-center">
+          <div class="col-lg-8 col-xl-6">
+
+            {% if error_message %}
+              <p class="text-danger text-center">{{ error_message }}</p>
+            {% endif %}
+
+            <form method="POST">
+              {% csrf_token %}
+
+              <!-- 아이디 -->
+              <div class="mb-3">
+                <input class="form-control" type="text" name="username" placeholder="아이디">
+              </div>
+
+              <!-- 비밀번호 -->
+              <div class="mb-3">
+                <input class="form-control" type="password" name="password" placeholder="비밀번호">
+              </div>
+
+              <!-- 비밀번호 확인 -->
+              <div class="mb-3">
+                <input class="form-control" type="password" name="repeat" placeholder="비밀번호 확인">
+              </div>
+
+              <!-- 회원가입 버튼 -->
+              <div class="d-grid">
+                <button type="submit" class="btn btn-primary btn-lg">가입하기</button>
+              </div>
+
+            </form>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</body>
+
+</html>

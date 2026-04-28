@@ -1,0 +1,16 @@
+from django.contrib import admin
+from django.urls import path
+from posts import views
+
+urlpatterns = [
+    #path("", views.post, name="posts"),
+    path("exp_letter/", views.exp_letter, name="exp_letter"), 
+    path("cheer_letter/", views.cheer_letter, name="cheer_letter"), 
+    path("post_detail/<int:post_id>/", views.post_detail, name="post_detail"),
+    path("post_update/<int:id>/", views.post_update, name="post_update"),
+    path("post_delete/<int:id>/", views.post_delete, name="post_delete"),
+    path('create_comment/<int:id>/', views.create_comment, name='create_comment'),
+    path('update_comment/<int:post_id>/<int:com_id>/', views.update_comment, name='update_comment'),
+    path('delete_comment/<int:post_id>/<int:com_id>/', views.delete_comment, name='delete_comment'),
+
+]
